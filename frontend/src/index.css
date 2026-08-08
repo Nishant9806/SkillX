@@ -1,0 +1,186 @@
+/* =========================================
+   1. CSS VARIABLES (THEME CONFIGURATION)
+   ========================================= */
+
+/* --- DEFAULT DARK THEME (UNCHANGED) --- */
+:root {
+  /* BACKGROUNDS */
+  --bg-dark: #050505;       /* Main Page Background */
+  --bg-card: rgba(18, 18, 18, 0.6); /* Card Background (Glassy) */
+  --bg-glass: rgba(5, 5, 5, 0.6);   /* Navbar Background */
+  --bg-input: #0f0f0f;      /* Input Fields */
+
+  /* TEXT COLORS */
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #666666;
+
+  /* BRAND COLORS */
+  --primary-blue: #2563eb;
+  --primary-cyan: #06b6d4;
+  
+  /* BORDERS */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-light: #333333;
+
+  /* EFFECTS */
+  --gradient-main: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-cyan) 100%);
+  --primary-glow: rgba(37, 99, 235, 0.4);
+  --shadow-blue: 0 0 15px var(--primary-glow);
+}
+
+/* --- LIGHT THEME OVERRIDES (UPDATED FOR BETTER UI) --- */
+[data-theme='light'] {
+  /* BACKGROUNDS - Clean Off-White */
+  --bg-dark: #f0f4f8;        
+  --bg-card: #ffffff;        /* Pure White Cards */
+  --bg-glass: rgba(255, 255, 255, 0.9); 
+  --bg-input: #e2e8f0;       /* Clearly defined inputs */
+
+  /* TEXT COLORS - Deep Navy/Slate for contrast */
+  --text-primary: #0f172a;   
+  --text-secondary: #475569; 
+  --text-muted: #94a3b8;
+
+  /* BRAND COLORS - Slightly Darker Teal for white bg */
+  --primary-blue: #2563eb; 
+  --primary-cyan: #2563eb;   
+  
+  /* BORDERS */
+  --border-subtle: #cbd5e1;
+  --border-light: #94a3b8;
+
+  /* EFFECTS - Switch Glows to Shadows */
+  --gradient-main: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+  --primary-glow: rgba(37, 99, 235, 0.05); /* Very faint glow for light mode */
+  --shadow-blue: 0 4px 20px -2px rgba(0, 0, 0, 0.1); /* Clean shadow */
+}
+
+/* =========================================
+   2. GLOBAL STYLES (UNCHANGED)
+   ========================================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Use Variables for Background & Text */
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  
+  /* Ambient Background Glow */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(37, 99, 235, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.05), transparent 40%);
+  background-attachment: fixed;
+  
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a { 
+  text-decoration: none; 
+  color: inherit; 
+}
+
+/* =========================================
+   3. UTILITY CLASSES (UNCHANGED)
+   ========================================= */
+
+/* Glowing Text Effect */
+.glow-text {
+  text-shadow: 0 0 15px var(--primary-glow);
+}
+
+/* Glassmorphism Card */
+.card-dark {
+  background-color: var(--bg-card); /* 👈 Variable */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle); /* 👈 Variable */
+  border-radius: 16px;
+  padding: 2rem;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background-color 0.3s;
+}
+
+.card-dark:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-blue);
+  box-shadow: 0 10px 40px -10px var(--primary-glow);
+}
+
+/* Primary Button (Gradient) */
+.btn-primary {
+  background: var(--gradient-main); /* 👈 Variable */
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+/* Small Button (Used in Navbar) */
+.btn-primary-small {
+  background: var(--gradient-main); /* 👈 Variable */
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary-small:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+/* Input Fields */
+.input-dark {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--bg-input); /* 👈 Variable */
+  border: 1px solid var(--border-light); /* 👈 Variable */
+  border-radius: 8px;
+  color: var(--text-primary); /* 👈 Variable */
+  margin-bottom: 1rem;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.3s;
+}
+
+.input-dark:focus {
+  border-color: var(--primary-blue);
+}
+
+/* Add to index.css for better dropdown interaction */
+.dropdown-item:hover {
+  background-color: var(--bg-input);
+  color: var(--text-primary) !important;
+}
+
+/* Scrollbar Styling (Optional nice touch) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-blue);
+}

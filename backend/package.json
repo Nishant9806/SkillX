@@ -1,0 +1,31 @@
+{
+  "name": "skillx-backend",
+  "version": "1.0.0",
+  "description": "Backend API for SkillX - a MERN-based peer-to-peer skill exchange platform.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"No tests specified\""
+},
+  "keywords": [
+    "mern",
+    "react",
+    "nodejs",
+    "express",
+    "mongodb",
+    "socketio",
+    "skill-exchange"
+],
+  "author": "Nishant Srivastava",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.3",
+    "socket.io": "^4.8.1"
+  }
+}
